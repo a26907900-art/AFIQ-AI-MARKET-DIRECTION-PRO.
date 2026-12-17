@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFIQ AI MARKET DIRECTION PRO</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#080d17;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:18px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    padding:25px 10px;
+}
+
+.header h1{
+    font-size:25px;
+    color:#00e5a0;
+    letter-spacing:1px;
+}
+
+.header p{
+    color:#8995a8;
+    font-size:12px;
+    margin-top:9px;
+}
+
+.live{
+    color:#00e5a0;
+    font-size:12px;
+    margin-top:15px;
+}
+
+.card{
+    background:#111a2a;
+    border:1px solid #243149;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.label{
+    color:#8995a8;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.price{
+    font-size:30px;
+    font-weight:bold;
+    color:white;
+}
+
+.direction{
+    font-size:30px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.bullish{
+    color:#00e5a0;
+}
+
+.bearish{
+    color:#ff4757;
+}
+
+.sideways{
+    color:#ffc857;
+}
+
+.wait{
+    color:#9aa5b5;
+}
+
+.trend{
+    font-size:23px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    background:#080d17;
+    color:white;
+    border:1px solid #34445f;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+}
+
+.strength{
+    font-size:35px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.progress{
+    height:10px;
+    background:#263248;
+    border-radius:20px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#00e5a0;
+    transition:0.5s;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid #263248;
+    font-size:13px;
+}
+
+.info:last-child{
+    border:none;
+}
+
+.value{
+    color:#00e5a0;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    background:#00d99a;
+    color:#06130e;
+    font-weight:bold;
+    font-size:15px;
+    margin-top:10px;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+.status{
+    text-align:center;
+    font-size:12px;
+    color:#8995a8;
+    margin-top:12px;
+}
+
+.footer{
+    text-align:center;
+    color:#56647b;
+    font-size:11px;
+    margin-top:25px;
+    line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>AFIQ AI</h1>
+    <h1>MARKET DIRECTION PRO</h1>
+    <p>ADVANCED GOLD MARKET TREND ANALYSIS</p>
+    <div class="live">● MARKET DATA SYSTEM</div>
+</div>
+
+<div class="card">
+    <div class="label">GOLD MARKET</div>
+    <div class="price" id="price">Loading...</div>
+    <div class="status" id="priceStatus">
+        Connecting to market data...
+    </div>
+</div>
+
+<div class="card">
+    <div class="label">SELECT TIMEFRAME</div>
+    <select id="timeframe" onchange="analyse()">
+        <option value="5">M5</option>
+        <option value="15" selected>M15</option>
+        <option value="30">M30</option>
+        <option value="60">H1</option>
+        <option value="240">H4</option>
+    </select>
+</div>
+
+<div class="card">
+    <div class="label">AI MARKET DIRECTION</div>
+    <div class="direction wait" id="direction">
+        WAIT
+    </div>
+    <p class="status" id="directionDesc">
+        Waiting for market analysis
+    </p>
+</div>
+
+<div class="card">
+    <div class="label">STRONGEST MARKET TREND</div>
+    <div class="trend wait" id="trend">
+        ANALYZING...
+    </div>
+    <p class="status" id="trendDesc">
+        Waiting for confirmation
+    </p>
+</div>
+
+<div class="card">
+    <div class="label">TREND STRENGTH</div>
+
+    <div class="strength" id="strength">
+        0%
+    </div>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <p class="status" id="strengthDesc">
+        No analysis available
+    </p>
+</div>
+
+<div class="card">
+    <div class="label">MARKET ANALYSIS DETAILS</div>
+
+    <div class="info">
+        <span>EMA 20</span>
+        <span class="value" id="ema20">--</span>
+    </div>
+
+    <div class="info">
+        <span>EMA 50</span>
+        <span class="value" id="ema50">--</span>
+    </div>
+
+    <div class="info">
+        <span>RSI 14</span>
+        <span class="value" id="rsi">--</span>
+    </div>
+
+    <div class="info">
+        <span>Momentum</span>
+        <span class="value" id="momentum">--</span>
+    </div>
+
+    <div class="info">
+        <span>Data Candles</span>
+        <span class="value" id="candles">--</span>
+    </div>
+</div>
+
+<div class="card">
+    <div class="label">AI EXPLANATION</div>
+    <p id="explanation" style="font-size:14px;line-height:1.8;color:#c5d0df">
+        Waiting for market data...
+    </p>
+</div>
+
+<button onclick="analyse()">REFRESH ANALYSIS</button>
+
+<div class="status" id="update">
+    Last update: --
+</div>
+
+<div class="footer">
+    AFIQ AI MARKET DIRECTION PRO<br>
+    XAUUSD ANALYSIS SYSTEM<br>
+    Data source: XAUS API<br>
+    For market analysis and educational purposes only.
+</div>
+
+</div>
+
+<script>
+
+const API = "https://xaus.com/api/v1";
+
+let lastPrice = null;
+
+function ema(data,period){
+
+    let k = 2/(period+1);
+    let result = data[0];
+
+    for(let i=1;i<data.length;i++){
+        result = data[i]*k + result*(1-k);
+    }
+
+    return result;
+}
+
+function calculateRSI(data,period=14){
+
+    if(data.length<=period) return 50;
+
+    let gains=0;
+    let losses=0;
+
+    for(let i=data.length-period;i<data.length;i++){
+
+        let change=data[i]-data[i-1];
+
+        if(change>0) gains+=change;
+        else losses+=Math.abs(change);
+    }
+
+    let avgGain=gains/period;
+    let avgLoss=losses/period;
+
+    if(avgLoss===0) return 100;
+
+    let rs=avgGain/avgLoss;
+
+    return 100-(100/(1+rs));
+}
+
+function getSettings(tf){
+
+    if(tf===5) return {
+        interval:"5m",
+        range:"5d",
+        group:1
+    };
+
+    if(tf===15) return {
+        interval:"15m",
+        range:"5d",
+        group:1
+    };
+
+    if(tf===30) return {
+        interval:"30m",
+        range:"1mo",
+        group:1
+    };
+
+    if(tf===60) return {
+        interval:"1h",
+        range:"3mo",
+        group:1
+    };
+
+    return {
+        interval:"1h",
+        range:"3mo",
+        group:4
+    };
+}
+
+function aggregate4h(points){
+
+    let groups={};
+
+    points.forEach(p=>{
+
+        let key=Math.floor(p.t/14400);
+
+        if(!groups[key]){
+            groups[key]={
+                t:p.t,
+                o:p.o,
+                h:p.h,
+                l:p.l,
+                c:p.c
+            };
+        }else{
+
+            groups[key].h=Math.max(groups[key].h,p.h);
+            groups[key].l=Math.min(groups[key].l,p.l);
+            groups[key].c=p.c;
+        }
+    });
+
+    return Object.values(groups).sort((a,b)=>a.t-b.t);
+}
+
+async function loadPrice(){
+
+    try{
+
+        const response=await fetch(
+            API+"/spot?compact=1"
+        );
+
+        if(!response.ok) throw new Error("API error");
+
+        const data=await response.json();
+
+        if(data.data_state?.status!=="fresh"){
+            throw new Error("Gold price data is stale");
+        }
+
+        const price=Number(data.spot_usd_oz);
+
+        if(!Number.isFinite(price)) throw new Error("Invalid price");
+
+        lastPrice=price;
+
+        document.getElementById("price").innerText=
+            "$"+price.toFixed(2);
+
+        document.getElementById("priceStatus").innerText=
+            "XAU/USD • "+data.data_state.status.toUpperCase()+
+            " • "+new Date(data.price_as_of || data.updated_at).toLocaleTimeString();
+
+    }catch(error){
+
+        document.getElementById("priceStatus").innerText=
+            "Price feed unavailable: "+error.message;
+    }
+}
+
+async function analyse(){
+
+    const button=document.querySelector("button");
+
+    button.innerText="ANALYZING...";
+    button.disabled=true;
+
+    document.getElementById("direction").innerText="WAIT";
+
+    try{
+
+        const tf=Number(
+            document.getElementById("timeframe").value
+        );
+
+        const settings=getSettings(tf);
+
+        const url=
+            API+"/chart?symbol=xau"+
+            "&range="+settings.range+
+            "&interval="+settings.interval;
+
+        const response=await fetch(url);
+
+        if(!response.ok) throw new Error("Chart API unavailable");
+
+        const data=await response.json();
+
+        if(data.data_state?.status!=="fresh"){
+            throw new Error("Chart data is not fresh");
+        }
+
+        let points=data.points || [];
+
+        if(tf===240){
+            points=aggregate4h(points);
+        }
+
+        if(points.length<55){
+            throw new Error("Not enough candle data");
+        }
+
+        const closes=points.map(p=>Number(p.c));
+
+        const current=closes[closes.length-1];
+
+        const e20=ema(closes.slice(-100),20);
+        const e50=ema(closes.slice(-150),50);
+
+        const oldE50=ema(
+            closes.slice(-Math.min(150,closes.length-5),-5),
+            50
+        );
+
+        const rsi=calculateRSI(closes);
+
+        const slope=e50-oldE50;
+
+        const separation=((e20-e50)/current)*100;
+
+        const momentum=
+            ((current-closes[closes.length-6])/
+            closes[closes.length-6])*100;
+
+        let bullish=0;
+        let bearish=0;
+
+        if(e20>e50) bullish+=30;
+        else bearish+=30;
+
+        if(current>e20) bullish+=20;
+        else bearish+=20;
+
+        if(slope>0) bullish+=20;
+        else if(slope<0) bearish+=20;
+
+        if(rsi>55 && rsi<75) bullish+=20;
+        else if(rsi<45 && rsi>25) bearish+=20;
+
+        if(momentum>0) bullish+=10;
+        else if(momentum<0) bearish+=10;
+
+        const difference=bullish-bearish;
+
+        let direction="WAIT";
+        let trend="WEAK TREND";
+        let color="wait";
+        let strength=0;
+
+        if(difference>=35){
+
+            direction="BULLISH";
+            color="bullish";
+            strength=bullish;
+
+        }else if(difference<=-35){
+
+            direction="BEARISH";
+            color="bearish";
+            strength=bearish;
+
+        }else{
+
+            direction="SIDEWAYS";
+            color="sideways";
+            strength=Math.max(bullish,bearish);
+        }
+
+        if(direction==="BULLISH" || direction==="BEARISH"){
+
+            if(strength>=85){
+                trend=direction==="BULLISH"?
+                "STRONG BULLISH":"STRONG BEARISH";
+            }
+            else if(strength>=70){
+                trend=direction==="BULLISH"?
+                "MODERATE BULLISH":"MODERATE BEARISH";
+            }
+            else{
+                trend="WEAK "+direction;
+            }
+
+        }else{
+
+            trend=direction==="SIDEWAYS"?
+            "NO CLEAR TREND":"WAITING FOR TREND";
+        }
+
+        document.getElementById("direction").innerText=
+            direction;
+
+        document.getElementById("direction").className=
+            "direction "+color;
+
+        document.getElementById("directionDesc").innerText=
+            "Current timeframe: "+tfLabel(tf);
+
+        document.getElementById("trend").innerText=
+            trend;
+
+        document.getElementById("trend").className=
+            "trend "+color;
+
+        document.getElementById("trendDesc").innerText=
+            "Trend assessment based on EMA, RSI and momentum.";
+
+        document.getElementById("strength").innerText=
+            strength+"%";
+
+        document.getElementById("bar").style.width=
+            strength+"%";
+
+        document.getElementById("bar").style.background=
+            color==="bearish"?"#ff4757":
+            color==="sideways"?"#ffc857":"#00e5a0";
+
+        document.getElementById("strengthDesc").innerText=
+            "Calculated technical score. Not a probability of winning.";
+
+        document.getElementById("ema20").innerText=
+            e20.toFixed(2);
+
+        document.getElementById("ema50").innerText=
+            e50.toFixed(2);
+
+        document.getElementById("rsi").innerText=
+            rsi.toFixed(2);
+
+        document.getElementById("momentum").innerText=
+            momentum.toFixed(3)+"%";
+
+        document.getElementById("candles").innerText=
+            points.length;
+
+        let explanation="";
+
+        if(direction==="BULLISH"){
+
+            explanation=
+            "Gold menunjukkan kecenderungan menaik. "+
+            "EMA20, EMA50, RSI dan momentum sedang menyokong "+
+            "arah bullish. Pantau sama ada kekuatan trend "+
+            "dapat dikekalkan.";
+
+        }else if(direction==="BEARISH"){
+
+            explanation=
+            "Gold menunjukkan kecenderungan menurun. "+
+            "EMA20, EMA50, RSI dan momentum sedang menyokong "+
+            "arah bearish. Pantau sama ada tekanan jualan "+
+            "dapat dikekalkan.";
+
+        }else{
+
+            explanation=
+            "Gold belum menunjukkan arah trend yang cukup jelas. "+
+            "Momentum dan indikator belum memberikan pengesahan "+
+            "yang mencukupi. Elakkan membuat kesimpulan terlalu awal.";
+        }
+
+        document.getElementById("explanation").innerText=
+            explanation;
+
+        document.getElementById("update").innerText=
+            "Last analysis: "+new Date().toLocaleString();
+
+        await loadPrice();
+
+    }catch(error){
+
+        document.getElementById("direction").innerText="WAIT";
+
+        document.getElementById("direction").className=
+            "direction wait";
+
+        document.getElementById("trend").innerText=
+            "ANALYSIS UNAVAILABLE";
+
+        document.getElementById("explanation").innerText=
+            error.message+
+            ". Sistem tidak akan mereka-reka arah pasaran.";
+
+    }finally{
+
+        button.innerText="REFRESH ANALYSIS";
+        button.disabled=false;
+    }
+}
+
+function tfLabel(tf){
+
+    if(tf===240) return "H4";
+    if(tf===60) return "H1";
+    if(tf===30) return "M30";
+    if(tf===15) return "M15";
+
+    return "M5";
+}
+
+async function refreshAll(){
+
+    await loadPrice();
+    await analyse();
+}
+
+refreshAll();
+
+setInterval(refreshAll,60000);
+
+</script>
+
+</body>
+</html>
